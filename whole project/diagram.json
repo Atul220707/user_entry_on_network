@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "author": "Anni",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-devkit-c-v4",
+      "id": "esp1",
+      "top": 209.54,
+      "left": -130.7,
+      "rotate": 90,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led1",
+      "top": 424,
+      "left": -53.4,
+      "rotate": 180,
+      "attrs": { "color": "limegreen" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led2",
+      "top": 424,
+      "left": -111,
+      "rotate": 180,
+      "attrs": { "color": "red" }
+    },
+    {
+      "type": "wokwi-lcd1602",
+      "id": "lcd1",
+      "top": 486.4,
+      "left": -205.6,
+      "attrs": { "pins": "i2c" }
+    },
+    {
+      "type": "wokwi-buzzer",
+      "id": "bz1",
+      "top": 320.66,
+      "left": 86.8,
+      "attrs": { "volume": "0.1" }
+    },
+    {
+      "type": "wokwi-membrane-keypad",
+      "id": "keypad1",
+      "top": -126.07,
+      "left": -225.5,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn1",
+      "top": 303.8,
+      "left": -384,
+      "rotate": 180,
+      "attrs": { "color": "green", "xray": "1" }
+    }
+  ],
+  "connections": [
+    [ "esp1:18", "led2:A", "red", [ "v9.08", "h-22" ] ],
+    [ "esp1:19", "led1:A", "red", [ "v9.08", "h16.4" ] ],
+    [ "esp1:GND.3", "led2:C", "black", [ "v48", "h-28.4" ] ],
+    [ "led2:C", "led1:C", "black", [ "v-19.2", "h57.6" ] ],
+    [ "keypad1:R1", "esp1:13", "green", [ "v38.4", "h-16.4" ] ],
+    [ "keypad1:R3", "esp1:14", "green", [ "v0" ] ],
+    [ "keypad1:R4", "esp1:27", "green", [ "v0" ] ],
+    [ "keypad1:C1", "esp1:26", "green", [ "v0" ] ],
+    [ "keypad1:C2", "esp1:25", "green", [ "v0" ] ],
+    [ "keypad1:C3", "esp1:33", "green", [ "v0" ] ],
+    [ "esp1:23", "bz1:2", "red", [ "v47.48", "h16.4" ] ],
+    [ "bz1:1", "led1:C", "black", [ "v-1.46", "h-142.6", "v28.8" ] ],
+    [ "esp1:5V", "lcd1:VCC", "red", [ "v9.75", "h-76.8", "v249.5" ] ],
+    [ "led2:C", "lcd1:GND", "black", [ "h-0.4", "v-19.2", "h-134.4", "v115.2" ] ],
+    [ "esp1:21", "lcd1:SDA", "green", [ "v19.2", "h-105.6", "h-76.8", "v153.4" ] ],
+    [ "esp1:22", "lcd1:SCL", "green", [ "v28.8", "h-220.8", "v153.6" ] ],
+    [ "keypad1:C4", "esp1:34", "green", [ "v37.67", "h19.6" ] ],
+    [ "esp1:4", "btn1:1.l", "green", [ "v8.14", "h-171.4", "v-34.6" ] ],
+    [ "esp1:GND.1", "btn1:2.l", "black", [ "v-10.91", "h-161.8", "v96" ] ],
+    [ "keypad1:R2", "esp1:12", "green", [ "v0" ] ]
+  ],
+  "dependencies": {}
+}
